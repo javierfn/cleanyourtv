@@ -50,6 +50,8 @@ final class ControlCenter {
         int vpnState();
         void settings();
         /** cast_pill: CastStatus.MISSING (no tile), DOWN or READY. */
+        /** A festive skin's own icon for "network", "inputs" or "settings", or null to keep the usual one. */
+        default android.graphics.drawable.Drawable festiveIcon(String slot) { return null; }
         default int castState() { return CastStatus.MISSING; }
         /** The name phones see for this TV. */
         default String castName() { return ""; }
@@ -238,6 +240,7 @@ final class ControlCenter {
             ((ImageView) ((ViewGroup) net).getChildAt(0)).setImageTintList(
                     new ColorStateList(new int[][]{{android.R.attr.state_focused}, {}}, new int[]{warn, warn}));
         }
+        festive(net, "network");
         grid.addView(net, cell(0, 1, 1, col, pill, gap, gap));
         Boolean night = actions.night();
         int row = 1;
@@ -252,8 +255,10 @@ final class ControlCenter {
             row++;
         }
         // Entradas, wide with its name; then the sleep timer when it is installed.
-        grid.addView(pillTile(R.drawable.ic_input, activity.getString(R.string.inputs),
-                activity.getString(R.string.cc_inputs_detail), actions::inputs), cell(2, 0, 1, col, pill, 0, gap));
+        View inputsTile = pillTile(R.drawable.ic_input, activity.getString(R.string.inputs),
+                activity.getString(R.string.cc_inputs_detail), actions::inputs);
+        festive(inputsTile, "inputs");
+        grid.addView(inputsTile, cell(2, 0, 1, col, pill, 0, gap));
         int vpn = actions.vpnState();
         int slot = 3;   // cells after Entradas (row 2, column 0), filled left to right
         if (actions.hasTimer()) {
@@ -307,6 +312,7 @@ final class ControlCenter {
         // Settings at the bottom right, on its own side.
         rounds.addView(new View(c), new LinearLayout.LayoutParams(0, 1, 1f));
         addRound(rounds, R.drawable.ic_settings, activity.getString(R.string.settings), 0, actions::settings);
+        festive(rounds.getChildAt(rounds.getChildCount() - 1), "settings");
 
         // The panel is as tall as its tiles; the full-screen blur inside it must not stretch it.
         content.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
@@ -695,6 +701,16 @@ final class ControlCenter {
         bg.addState(new int[]{android.R.attr.state_focused}, on);
         bg.addState(new int[]{}, rest);
         tile.setBackground(bg);
+    }
+
+    /** Swaps a tile's icon for the festive skin's, in its own colours, when there is one. */
+    private void festive(View tile, String slot) {
+        android.graphics.drawable.Drawable d = actions.festiveIcon(slot);
+        if (d == null) return;
+        ImageView i = (ImageView) ((ViewGroup) tile).getChildAt(0);
+        i.setImageTintList(null);
+        i.setImageDrawable(d);
+        if (d instanceof android.graphics.drawable.Animatable) ((android.graphics.drawable.Animatable) d).start();
     }
 
     private ImageView icon(int res, int sizeDp) {

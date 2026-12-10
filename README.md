@@ -1,11 +1,11 @@
 > **Este es un fork personal de [Clean Your TV](https://github.com/Gathin23/cleanyourtv).** La rama `apple-tv-style`
-> está **basada en Clean Your TV 3.5 · versión de esta rama: 3.5-tv.3**, con un estilo más cercano al Apple TV: iconos propios estilo tvOS, un menú de ajustes único con cristal Liquid Glass, fondos con movimiento, el
+> está **basada en Clean Your TV 3.7 · versión de esta rama: 3.7-tv.1**, con un estilo más cercano al Apple TV: iconos propios estilo tvOS, un menú de ajustes único con cristal Liquid Glass, fondos con movimiento, el
 > tiempo bajo el reloj, un botón de modo noche y, si se activa, el foco estilo tvOS, sin que el launcher se conecte a
 > internet. Qué cambia y cómo
 > instalarlo: **[mi-tv/README.md](mi-tv/README.md)**. Las dos opciones del inicio, aparte:
 > [tv-extras](https://github.com/javierfn/cleanyourtv/blob/tv-extras/FORK.md). Lo que sigue es el README original.
 >
-> Numeración: la versión oficial es la de Clean Your TV; detrás, `-tv.N` cuenta las entregas de esta rama sobre ella (3.3.1 = 3.3-tv.1, 3.4 = 3.3-tv.2, 3.4.1 = 3.3-tv.3, fondos de España y Portugal = 3.3-tv.4, iconos tvOS = 3.3-tv.5, fondos al azar = 3.3-tv.6, fondos desde el espacio = 3.3-tv.7, el tiempo con lluvia y nieve = 3.3-tv.8, Chromecast en el Centro de control = 3.3-tv.9, Ajustes del lanzador estilo tvOS = 3.3-tv.10, paso a Clean Your TV 3.4 = 3.4-tv.1, paso a Clean Your TV 3.5 = 3.5-tv.1, dock con el fondo desenfocado = 3.5-tv.2, top shelf como el de Apple TV = 3.5-tv.3; los archivos `novedades-*` antiguos conservan su nombre). Con cada versión oficial nueva vuelve a empezar (3.5 → 3.5-tv.1).
+> Numeración: la versión oficial es la de Clean Your TV; detrás, `-tv.N` cuenta las entregas de esta rama sobre ella (3.3.1 = 3.3-tv.1, 3.4 = 3.3-tv.2, 3.4.1 = 3.3-tv.3, fondos de España y Portugal = 3.3-tv.4, iconos tvOS = 3.3-tv.5, fondos al azar = 3.3-tv.6, fondos desde el espacio = 3.3-tv.7, el tiempo con lluvia y nieve = 3.3-tv.8, Chromecast en el Centro de control = 3.3-tv.9, Ajustes del lanzador estilo tvOS = 3.3-tv.10, paso a Clean Your TV 3.4 = 3.4-tv.1, paso a Clean Your TV 3.5 = 3.5-tv.1, dock con el fondo desenfocado = 3.5-tv.2, top shelf como el de Apple TV = 3.5-tv.3, paso a Clean Your TV 3.7 con tema de Navidad = 3.7-tv.1; los archivos `novedades-*` antiguos conservan su nombre). Con cada versión oficial nueva vuelve a empezar (3.7 → 3.7-tv.1).
 >
 > *A personal fork of Clean Your TV in an Apple TV style; see [mi-tv/README.md](mi-tv/README.md) (in Spanish).
 > The original README follows. Versioning: Clean Your TV's release, then `-tv.N` counts this branch's drops on top of it.*
@@ -18,11 +18,19 @@
 | **Foco tvOS en la cuadrícula / tvOS focus in the grid** | **Modo noche / Night mode** | **Menú de ajustes / Settings menu** |
 | ![Atresplayer enfocado: crece un 25 % desde su centro, sin marco, y su nombre aparece debajo](docs/fork/foco-cuadricula.jpg) | ![Modo noche activado: fondo nocturno de auroras y la pantalla atenuada, con el Centro de control abierto](docs/fork/modo-noche.jpg) | ![Menú de ajustes: Ajustes del televisor, Ajustes del lanzador, Tarjetas de módulos, Editar el dock y Reordenar apps, en cristal](docs/fork/menu-ajustes.jpg) |
 
+*Tema de Navidad (3.7-tv.1, `mi-tv/theme-navidad`, hasta el 6 de enero): fondos de Navidad y Año Nuevo, «¡Feliz Navidad!», nieve al abrir Inicio y, en el Centro de control, un abeto con luces en Red, una campana en Entradas y una estrella en Ajustes · Christmas theme until 6 January: Christmas and New Year wallpapers, a greeting, snow on the first Home of the day, and a fir tree, a bell and a star in the Control Center*
+
+| Inicio / Home | Nieve / Snow | Centro de control / Control Center |
+|---|---|---|
+| ![Inicio con una calle nevada de Helsinki iluminada por Navidad y el saludo ¡Feliz Navidad! encima del reloj](docs/fork/navidad-inicio.jpg) | ![Copos de nieve cayendo sobre el inicio la primera vez que se abre en el día](docs/fork/navidad-nieve.jpg) | ![Centro de control con un abeto con luces en Red, una campana en Entradas y una estrella dorada en Ajustes](docs/fork/navidad-centro.jpg) |
+
 *Top shelf como el de Apple TV (`continue_watching`, 3.5-tv.3; fila y vista grande de ProfetGit, complemento de pósters de burnhamrobertp): al enfocar una app del dock, su fondo propio y, si tiene, sus sugerencias; si no, su logo · Apple TV-style top shelf: each dock app's own background, with its suggestions when it has some, its logo when not*
 
 | YouTube (sin Suscripciones) | Plex | Movistar Plus+ |
 |---|---|---|
 | ![YouTube enfocado: fondo de collage de colores con su logo en el centro](docs/fork/top-shelf-youtube.jpg) | ![Plex enfocado: fondo negro con chevrones dorados y su logo](docs/fork/top-shelf-plex.jpg) | ![Movistar Plus+ enfocado: fondo negro con cintas azul y violeta y su logo](docs/fork/top-shelf-movistar.jpg) |
+
+![RTVE Play enfocado (3.7-tv.1): su logo y las cuatro tarjetas de Contenido destacado sobre un fondo oscuro con brillos naranjas](docs/fork/top-shelf-rtve.jpg)
 
 *Dock con el fondo desenfocado (`dock_blur`, 3.5-tv.2; idea y código de devSviat, PR #3688 de Clean Your TV) · Dock with the wallpaper blurred behind it (idea and code by devSviat)*
 

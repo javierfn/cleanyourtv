@@ -3871,6 +3871,22 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
      * Settings that floats up.
      */
     private void applyFestiveSkin(TextView inputs, TextView settings) {
+        if (festival.isChristmas()) {
+            // Christmas: a fir tree whose lights follow the connection, the bell for Inputs, a star for Settings.
+            bell = new BellDrawable(density);
+            ChristmasTreeDrawable tree = new ChristmasTreeDrawable(density);
+            ChristmasStarDrawable star = new ChristmasStarDrawable(density);
+            bell.setReducedMotion(reducedMotion);
+            tree.setReducedMotion(reducedMotion);
+            star.setReducedMotion(reducedMotion);
+            lamp = tree;
+            setFestiveIcon(inputs, bell);
+            setFestiveIcon(btnWifi, tree);
+            setFestiveIcon(settings, star);
+            addFocusAction(inputs, bell::ring);
+            addFocusAction(settings, star::twinkle);
+            return;
+        }
         if (festival.isHalloween()) {
             SpookyIconDrawable bat = new SpookyIconDrawable(getResources(), density, SpookyIconDrawable.BAT);
             SpookyIconDrawable ghost = new SpookyIconDrawable(getResources(), density, SpookyIconDrawable.GHOST);
@@ -3917,6 +3933,13 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
 
     private void playPetalShower() {
         if (isFinishing() || isDestroyed()) return;
+        if (festival.isChristmas()) {
+            SnowfallView snow = new SnowfallView(this);
+            root.addView(snow, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            snow.play(140, 4500, () -> root.removeView(snow));
+            return;
+        }
         if (festival.isHalloween()) {
             BatFlightView bats = new BatFlightView(this);
             root.addView(bats, new FrameLayout.LayoutParams(
@@ -4080,6 +4103,31 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         controlCenter = new ControlCenter(this, root, new ControlCenter.Actions() {
             @Override public void powerOff() { HomeKeyService.powerAction(false); }
             @Override public void network() { openNetworkPill(); }
+            @Override public Drawable festiveIcon(String slot) {
+                if (!festive || !festival.isChristmas()) return null;
+                switch (slot) {
+                    case "network": {
+                        ChristmasTreeDrawable tree = new ChristmasTreeDrawable(density);
+                        tree.setReducedMotion(reducedMotion);
+                        int[] n = currentNetwork();
+                        tree.setSteady(true);
+                        tree.setFlame(n[0] == 0 ? 0 : 4);
+                        return tree;
+                    }
+                    case "inputs": {
+                        BellDrawable b = new BellDrawable(density);
+                        b.setReducedMotion(reducedMotion);
+                        return b;
+                    }
+                    case "settings": {
+                        ChristmasStarDrawable star = new ChristmasStarDrawable(density);
+                        star.setReducedMotion(reducedMotion);
+                        return star;
+                    }
+                    default:
+                        return null;
+                }
+            }
             @Override public String networkLabel() {
                 int[] n = currentNetwork();
                 if (n[0] == 0) return getString(R.string.offline);

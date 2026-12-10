@@ -23,6 +23,12 @@ final class Festival {
     /** The festival with its own skin (jack-o'-lantern, bat, ghost, bats on the first Home) instead of the diya's. */
     static final String HALLOWEEN = "halloween";
 
+    /** The Christmas skin: a fir tree whose lights follow the connection, a bell, a star, snow on the first Home. */
+    static final String CHRISTMAS = "christmas";
+
+    /** Warm candle gold, Christmas's accent when the theme names no colour. */
+    static final int CHRISTMAS_GOLD = 0xFFFFC857;
+
     /** Pumpkin orange, Halloween's accent when the theme names no colour. */
     static final int PUMPKIN = 0xFFFF7A1A;
 
@@ -76,6 +82,8 @@ final class Festival {
                 return res.getString(R.string.festival_diwali_greeting);
             case HALLOWEEN:
                 return res.getString(R.string.festival_halloween_greeting);
+            case CHRISTMAS:
+                return res.getString(R.string.festival_christmas_greeting);
             default:
                 return "";
         }
@@ -83,12 +91,18 @@ final class Festival {
 
     int accentColor() {
         if (accent != 0) return accent;
+        if (isChristmas()) return CHRISTMAS_GOLD;
         return isHalloween() ? PUMPKIN : DEFAULT_ACCENT;
     }
 
     /** Whether this is the Halloween skin rather than the diya, bell and marigold. */
     boolean isHalloween() {
         return HALLOWEEN.equals(name);
+    }
+
+    /** Whether this is the Christmas skin. */
+    boolean isChristmas() {
+        return CHRISTMAS.equals(name);
     }
 
     /** {@code #RRGGBB} to an opaque colour, anything else to 0. */
