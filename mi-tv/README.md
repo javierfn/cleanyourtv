@@ -1,95 +1,120 @@
-# Una TV con estilo Apple TV, sobre Clean Your TV 3.7
+# Una TV con estilo Apple TV, sobre Clean Your TV
 
-Configuración personal de un Panasonic Google TV LCD (kowloon, Vestel/MediaTek, Android 14) con el launcher de
-[Clean Your TV](https://github.com/Gathin23/cleanyourtv). Esta rama está basada en Clean Your TV 3.7 (versión de la rama: 3.7-tv.1) con los cambios ya
-aplicados en el código; la carpeta `mi-tv/` tiene el tema, los iconos, una mini-app y los scripts.
+*English summary at the end.*
+
+Esta rama (`apple-tv-style`) es el launcher de [Clean Your TV](https://github.com/Gathin23/cleanyourtv) con un
+aspecto más cercano al Apple TV, tal y como funciona en un Panasonic Google TV (Android 14, chip MediaTek). Los
+cambios están en el código del launcher; esta carpeta tiene el tema, los iconos, los fondos y los scripts para
+dejar la tele igual.
+
+**Versión actual: 3.7-tv.1**, basada en Clean Your TV 3.7. El número de detrás (`-tv.N`) cuenta las entregas de esta
+rama sobre la versión oficial y vuelve a 1 con cada versión oficial nueva. Las entregas están en
+[Releases](https://github.com/javierfn/cleanyourtv/releases) y en el historial del final.
+
+El launcher sigue **sin permiso de Internet**, como el oficial: lo que viene de fuera (el tiempo, las imágenes del
+top shelf) lo traen complementos aparte.
+
+## Instalar
 
 ```bash
 TV_HOST=<ip de la TV> mi-tv/rebuild.sh
 ```
 
-Compila e instala el launcher, la mini-app del HDMI 1 y los complementos del tiempo, Brightness y Bluetooth Connect,
-descarga los fondos la primera vez (`fotos.sh`) y aplica el tema. Necesita JDK 17, el SDK de Android 34 y
-`tools/venv` (ver el README del proyecto). Para el tema de Halloween: `TEMA=theme-halloween mi-tv/rebuild.sh`; para el de Navidad, `TEMA=theme-navidad mi-tv/rebuild.sh`.
+Compila e instala el launcher y los complementos (el tiempo, Brightness, Bluetooth Connect y TV Posters), baja los
+fondos la primera vez (`fotos.sh`, de Wikimedia Commons) y aplica el tema. Necesita JDK 17, el SDK de Android 34 y
+`tools/venv` (ver el README del proyecto).
 
-## Qué cambia en el launcher
+- Otro tema: `TEMA=theme-navidad mi-tv/rebuild.sh` (o `theme-halloween`).
+- Solo cambiar de tema, sin compilar: `tools/theme.sh mi-tv/theme-glass-oscuro`.
+- `vpn_app` en el tema es un ejemplo (`com.example.vpn`): pon el paquete de tu app de VPN. La ciudad del tiempo se
+  elige en la app «El tiempo» de la TV.
 
-- **Menú de ajustes al estilo Apple TV**: la rueda abre un único menú (ajustes del televisor y del lanzador,
-  tarjetas, dock, reordenar, apagar), con la fila enfocada en blanco.
-- **Movimiento de los fondos** (Ken Burns): acercamientos lentos a puntos al azar, sin desplazamiento lateral;
-  se activa o desactiva en Ajustes del lanzador. Los fondos se cargan con margen para el zoom y en color completo.
-- **El tiempo bajo el reloj** (`weather_now`) y el **botón de sol y luna** del modo noche, que leen los complementos
-  del tiempo y Brightness sin que el launcher se conecte a internet. El botón cambia a día o a noche hasta el
-  siguiente cambio de horario; mantener pulsado abre un menú (volver al horario, noche más clara u oscura).
-  Con `"weather_now_place": false` en el tema, la línea del tiempo no muestra la ciudad (así está el tema oscuro).
-  Desde 3.3-tv.8 la línea muestra también la probabilidad de lluvia o nieve desde el 30 % («☔ 11° · Lluvia · 80 % ·
-  Humedad 90 %») y usa los mismos símbolos y columnas que `header_weather` de LostInInaka (contrato en
-  `docs/modules.md`).
-- **Fondos de España y Portugal**: el tema trae 25 fotos más (Alhambra, Catedrales, Gaztelugatxe, Teide, Sintra,
-  Oporto…; de noche Cuenca, Segovia, Lisboa, Gran Vía, Sagrada Família…) mezcladas con las de siempre.
-- **Fondos desde el espacio** (3.3-tv.7): 10 fotos nocturnas de la NASA tomadas desde la Estación Espacial
-  (auroras, el Nilo, Moscú con la Luna, la Vía Láctea…; dominio público), las del tema `aerial` de Clean Your TV,
-  pero a 3840x2160 y solo en el modo noche, mezcladas con las demás.
-- **Chromecast en el Centro de control** (`cast_pill`, 3.3-tv.9): una píldora junto a Entradas con «Listo · <nombre
-  que ven los móviles>», o «No disponible» en gris si el receptor de Cast no responde; al pulsarla, una tarjeta con
-  el nombre, cómo enviar desde el móvil y un botón a los ajustes de Google Cast. Sin permisos nuevos (ver
-  `novedades-3.3-tv.9.md`).
-- **Ajustes del lanzador estilo tvOS** (`tvos_settings`, 3.3-tv.10): el inicio desenfocado detrás, título centrado,
-  el icono de Ajustes fijo a la izquierda con la explicación de la opción enfocada, las opciones agrupadas a la derecha
-  con su valor en gris, la fila enfocada en blanco y listas con ✓ en lugar de los diálogos de Android (ver
-  `novedades-3.3-tv.10.md`).
-- **Al día con Clean Your TV 3.4** (3.4-tv.1): relojes que no se paran tras el reposo, botones del mando asignados a
-  una entrada que abren el sintonizador, la opción `inputs_cec_state_only`, cinco temas y dos complementos nuevos,
-  con todo lo de esta rama intacto (ver `novedades-3.4-tv.1.md`).
-- **Al día con Clean Your TV 3.5** (3.5-tv.1): un inicio que libera la memoria tras cada cambio de ajustes, reloj
-  con cifras fijas, arreglos del mando, el menú Entradas legible y los ajustes del tiempo en español, con todo lo de
-  esta rama intacto; los iconos tvOS pasan a WebP y el APK baja de 1,23 MB a 663 KB (ver `novedades-3.5-tv.1.md`).
-- **Al día con Clean Your TV 3.7** (3.7-tv.1, incluye la 3.6): Editar dock que deja el dock donde lo pones, la
-  sombra del nombre del fondo sin bordes y que se esconde al desplazarse por la cuadrícula, fondos en sRGB y menos
-  memoria, con todo lo de esta rama intacto (ver `novedades-3.7-tv.1.md`).
-- **Tema de Navidad** (3.7-tv.1, `theme-navidad`, hasta el 6 de enero): el tema de siempre con 11 fondos de los
-  temas oficiales `christmas` y `new-year` (pies en español) y un aspecto navideño nuevo en el launcher
-  (`seasonal_skin: christmas`): abeto cuyas luces siguen a la conexión, campana, estrella, nieve al abrir Inicio
-  cada día y «¡Feliz Navidad!». También en el Centro de control. Se apaga solo tras Reyes.
-- **RTVE Play en el top shelf** (3.7-tv.1): fondos propios y logo como Prime Video.
-- **Top shelf como el de Apple TV** (3.5-tv.3, `continue_watching` en el tema): al enfocar una app del dock salen su
-  Seguir viendo y sus sugerencias (Watch Next y canales de vista previa de Android TV), con ▲ una vista grande de la
-  tarjeta, y fondos propios en 4K para Prime Video, YouTube, Plex y Movistar Plus+ (con logo si no hay sugerencias).
-  El launcher sigue sin Internet: las imágenes las trae el complemento TV Posters (`addons/posters`). Necesita
-  `adb shell pm grant com.gathin.tvhome android.permission.READ_TV_LISTINGS` (lo hace `rebuild.sh`). Créditos a
-  ProfetGit y burnhamrobertp. Ver `novedades-3.5-tv.3.md`.
-- **Dock con el fondo desenfocado** (3.5-tv.2, `dock_blur` en el tema): la banda del dock muestra el fondo
-  desenfocado detrás, como el Apple TV, también cuando se ensancha con el foco tvOS. Idea y código de devSviat
-  (PR #3688 de Clean Your TV). Ver `novedades-3.5-tv.2.md`.
-- La VPN como píldora con texto, el nombre del fondo sin recuadro y menús que no se activan solos con el OK
-  mantenido de los mandos de infrarrojos.
+## Qué tiene
+
+### Inicio
+- **Top shelf como el de Apple TV** (`continue_watching`): al enfocar una app del dock, la parte de arriba enseña su
+  Seguir viendo y sus sugerencias (Watch Next y canales de vista previa de Android TV); con ▲ se abre una vista grande
+  de la tarjeta. Prime Video, YouTube, Plex, Movistar Plus+ y RTVE Play tienen fondo propio en 4K: sin logo detrás
+  de las tarjetas, y con el logo grande cuando la app no tiene sugerencias. Las imágenes las trae el complemento
+  TV Posters (`addons/posters`); el launcher necesita `READ_TV_LISTINGS` (lo concede `rebuild.sh`).
+- **Dock con el fondo desenfocado** (`dock_blur`), como el Apple TV, también detrás del fondo de cada app.
+- **El tiempo bajo el reloj** (`weather_now`): «☔ 11° · Lluvia · 80 % · Humedad 90 %», leído del complemento del
+  tiempo. Con `"weather_now_place": false` no enseña la ciudad.
+- **Fondos**: 45 fotos de día y de noche que cambian solas cada 10 minutos en orden aleatorio, con su nombre en una
+  esquina. 25 son de España y Portugal (Alhambra, Teide, Sintra, Cuenca, Lisboa de noche…) y 10 nocturnas de la NASA
+  desde la Estación Espacial. De noche salen solo las nocturnas. Opcional: movimiento lento del fondo (Ajustes del
+  lanzador).
+- **Iconos estilo tvOS** propios para TV en Vivo, Ajustes y El tiempo.
+
+### Centro de control y menús
+- **Centro de control con cristal Liquid Glass** (`control_center`, `liquid_glass`): Apagar, Red, Modo noche,
+  Entradas, Chromecast, VPN y Ajustes, cada botón su propio cristal sobre el fondo.
+- **Chromecast** (`cast_pill`): «Listo · nombre» o «No disponible», y una tarjeta con cómo enviar desde el móvil.
+- **Modo noche**: el botón de sol y luna usa el complemento Brightness (atenúa y calienta la pantalla de 21:00 a
+  8:00); mantenerlo pulsado da más opciones.
+- **Un solo menú de ajustes** en la rueda (ajustes del televisor y del lanzador, tarjetas, dock, reordenar) y
+  **Ajustes del lanzador con el aspecto de tvOS** (`tvos_settings`).
+- **Foco estilo tvOS** (`tvos_focus`, apagado en el tema): la app enfocada crece desde su centro sobre una sombra.
+
+### Temas de temporada
+- **Navidad** (`theme-navidad`, se apaga solo tras el 6 de enero): fondos de Navidad y Año Nuevo de los temas
+  oficiales, «¡Feliz Navidad!», nieve unos segundos al abrir Inicio cada día y, en el Centro de control, un abeto
+  cuyas luces siguen a la conexión, una campana y una estrella (`seasonal_skin: christmas`).
+- **Halloween** (`theme-halloween`): el disfraz y los fondos de Halloween de Clean Your TV.
 
 ## Carpeta mi-tv
 
 | Ruta | Qué es |
 |---|---|
-| `theme-glass-oscuro/` | El tema: dock, nombres, iconos, 6 columnas, cristal oscuro, fondos de día y de noche (`wallpaper_moods`): 19 de día y 26 de noche, 25 de ellos de lugares emblemáticos de España y Portugal (ver `novedades-fondos.md`) y 10 nocturnos desde el espacio de la NASA (3.3-tv.7), mezclados y al azar, uno nuevo cada 10 minutos y también al abrir Inicio si ya tocaba (3.3-tv.6). Las fotos no están en git: `fotos.sh` las baja de Wikimedia Commons (créditos en `wallpapers/CREDITOS.txt`) |
-| `theme-halloween/` | El mismo tema con los fondos y el disfraz de Halloween de Clean Your TV |
-| `theme-navidad/` | El mismo tema con fondos de Navidad y Año Nuevo (temas oficiales `christmas` y `new-year`, créditos en `CREDITS.md`) y el aspecto navideño del launcher, hasta el 6 de enero |
-| `fondo-rtve.html`, `rtve-logo.svg` | Fondos del top shelf de RTVE Play (`fondo-youtube.sh rtve [sinlogo]`) y su logo |
-| `banner_tvenvivo.png` / `.html` | Icono de "TV en Vivo" propio (se copia dentro del launcher antes de compilar, como `banner_tvenvivo.webp`; el tema oscuro usa ahora `banner_envivo`, ver `iconos-tvos.html`, y el de Halloween, este) |
-| `iconos-tvos.html` / `.sh` | Fuente de los iconos estilo tvOS (diseño propio): `banner_envivo.png` (TV en Vivo vía `app_banners`: televisor de cristal con canto de aluminio pulido, pantalla iluminada magenta-azul con botón de reproducir, antena de metal y luz roja de directo con ondas, sobre azul noche), `banner_ajustes.png` (tarjeta Ajustes vía `app_banners`: engranaje de metal pulido con biselado y centro hundido, y un engranaje de cristal esmerilado detrás, sobre grafito con viñeteado) y `banner.png`/`icon.png` del complemento El tiempo (cielo profundo azul a cian, sol con corona y halo, dos nubes de cristal translúcido con borde luminoso). `mi-tv/iconos-tvos.sh` los renderiza con Chrome sin cabeza a PNG (960×540) dentro del launcher y del complemento. El glifo `ic_settings` (Centro de control y menús) es vectorial |
-| (opción del launcher) `tvos_focus` | Foco estilo tvOS: la app enfocada se eleva con sombra, se inclina hacia donde se mueve el mando y le pasa un brillo. Viene apagado: se activa con `"tvos_focus": true` en `config.json` |
-| (opción del launcher) `liquid_glass` | Cristal estilo tvOS 26 en el Centro de control, sus menús (Entradas, Ajustes, Tarjetas de módulos) y el menú de las apps: sin caja, cada botón es su propio cristal con el fondo desenfocado, un borde que curva la imagen como una lente y el canto iluminado. Viene apagado: se activa con `"liquid_glass": true` en `config.json` (este tema lo trae encendido) |
-| (opción del launcher) `tvos_settings` | Ajustes del lanzador con el aspecto de los Ajustes de tvOS: el inicio desenfocado detrás, título centrado, icono grande a la izquierda con la explicación de la opción enfocada, opciones agrupadas a la derecha con su valor en gris; la fila enfocada se pone blanca y crece un poco. Las opciones con varios valores abren una lista con ✓. |
-| `hdmi-appletv/` | Mini-app "Apple TV" que abre la entrada HDMI 1 |
-| `debloat.txt` | Apps desactivadas en esta TV |
 | `rebuild.sh`, `fotos.sh` | Compilar e instalar todo; bajar los fondos |
-| `novedades-3.1.md`, `novedades-3.2.md`, `novedades-3.3.md`, `novedades-3.3.1.md`, `novedades-3.4.md`, `novedades-3.4.1.md`, `novedades-3.3-tv.5.md`, `novedades-3.3-tv.6.md`, `novedades-3.3-tv.7.md`, `novedades-3.3-tv.8.md`, `novedades-3.3-tv.9.md`, `novedades-3.3-tv.10.md`, `novedades-3.4-tv.1.md`, `novedades-3.5-tv.1.md`, `novedades-3.5-tv.2.md`, `novedades-3.5-tv.3.md`, `novedades-3.7-tv.1.md` | Resumen en español de las notas de cada versión. Numeración: la versión oficial es la de Clean Your TV; detrás, `-tv.N` cuenta las entregas de esta rama sobre ella (3.3.1 = 3.3-tv.1, 3.4 = 3.3-tv.2, 3.4.1 = 3.3-tv.3, fondos de España y Portugal = 3.3-tv.4, iconos tvOS = 3.3-tv.5, fondos al azar = 3.3-tv.6, fondos desde el espacio = 3.3-tv.7, el tiempo con lluvia y nieve = 3.3-tv.8, Chromecast en el Centro de control = 3.3-tv.9, Ajustes del lanzador estilo tvOS = 3.3-tv.10, paso a Clean Your TV 3.4 = 3.4-tv.1, paso a Clean Your TV 3.5 = 3.5-tv.1, dock con el fondo desenfocado = 3.5-tv.2, top shelf como el de Apple TV = 3.5-tv.3, paso a Clean Your TV 3.7 con tema de Navidad = 3.7-tv.1; los archivos `novedades-*` antiguos conservan su nombre). Con cada versión oficial nueva vuelve a empezar (3.7 → 3.7-tv.1). |
+| `theme-glass-oscuro/` | El tema de siempre: dock, nombres, iconos, 6 columnas, cristal oscuro, top shelf y fondos de día y de noche (`wallpaper_moods`; créditos en `wallpapers/CREDITOS.txt`) |
+| `theme-navidad/`, `theme-halloween/` | El mismo tema con los fondos y el aspecto de cada temporada (créditos en cada carpeta) |
+| `fondo-*.html`, `fondo-youtube.sh`, `logos-shelf.*`, `*-logo.svg` | Fuentes de los fondos y logos del top shelf (`fondo-youtube.sh <app> [sinlogo]`) |
+| `iconos-tvos.html` / `.sh`, `banner_tvenvivo.*` | Fuentes de los iconos estilo tvOS y del de TV en Vivo |
+| `hdmi-appletv/` | Mini app que abre la entrada HDMI 1 (oculta en los temas; se puede volver a poner en el dock) |
+| `debloat.txt` | Apps desactivadas en esta TV |
+| `novedades-*.md` | Qué trajo cada versión, en español |
 
-`vpn_app` en el tema es un ejemplo (`com.example.vpn`): pon el paquete de tu app de VPN. La ciudad del tiempo se
-elige en la app "El tiempo" de la TV.
+## Historial
 
-## Traducciones / Translations
+| Versión | Qué trajo |
+|---|---|
+| 3.7-tv.1 | Clean Your TV 3.7 (y 3.6), tema de Navidad, RTVE Play en el top shelf, dock sin el acceso a HDMI 1 |
+| 3.5-tv.3 | Top shelf como el de Apple TV |
+| 3.5-tv.2 | Dock con el fondo desenfocado (idea y código de devSviat) |
+| 3.5-tv.1 | Clean Your TV 3.5; iconos en WebP, APK más ligero |
+| 3.4-tv.1 | Clean Your TV 3.4 |
+| 3.3-tv.10 | Ajustes del lanzador estilo tvOS |
+| 3.3-tv.9 | Chromecast en el Centro de control |
+| 3.3-tv.8 | El tiempo con lluvia y nieve |
+| 3.3-tv.7 | Fondos nocturnos desde el espacio |
+| 3.3-tv.6 | Fondos al azar |
+| 3.3-tv.5 | Iconos estilo tvOS |
+| 3.3-tv.4 | Fondos de España y Portugal |
+| 3.3-tv.1 a 3.3-tv.3, y antes | Las primeras entregas sobre Clean Your TV 3.1 a 3.4.1 |
 
-Los textos nuevos están en español y en inglés; cualquier otro idioma ve el inglés. Las traducciones son
-bienvenidas: copia las cadenas de `launcher/app/src/main/res/values/strings.xml` a la carpeta de tu idioma y abre
-una PR.
+Cada una tiene su `novedades-*.md`; los más antiguos conservan su nombre de entonces.
 
-*The new texts are in Spanish and English; any other language shows the English. Translations are welcome: copy
-the strings from `launcher/app/src/main/res/values/strings.xml` into your language's folder and open a PR.*
+## Créditos
+
+Clean Your TV y su comunidad. Top shelf: fila y vista grande de ProfetGit, complemento TV Posters de burnhamrobertp,
+idea original de bjrb20 y Mehdi-Ks. Dock desenfocado: devSviat. Fondos: Wikimedia Commons y NASA (créditos en cada
+tema). Logos de las apps: de sus dueños.
+
+## Traducciones
+
+Los textos nuevos están en español y en inglés; cualquier otro idioma ve el inglés. Para traducirlos, copia las
+cadenas de `launcher/app/src/main/res/values/strings.xml` a la carpeta de tu idioma y abre una PR.
+
+---
+
+## English summary
+
+This branch is the Clean Your TV launcher with an Apple TV look, as it runs on a Panasonic Google TV. **Current
+version: 3.7-tv.1**, on Clean Your TV 3.7 (`-tv.N` counts this branch's drops on each official release). The
+launcher still has no Internet permission. Install with `TV_HOST=<tv ip> mi-tv/rebuild.sh`.
+
+What it adds: an Apple TV-style top shelf with each app's own 4K backdrop, a dock with the wallpaper blurred behind
+it, the weather under the clock, 45 day and night wallpapers (Spain, Portugal and NASA photos from space), tvOS-style
+icons, a Liquid Glass Control Center with Chromecast and night mode, tvOS-style launcher settings, and seasonal themes
+(a Christmas one until 6 January, and Halloween). New texts are in Spanish and English; translations are welcome.
