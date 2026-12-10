@@ -1,0 +1,85 @@
+{
+  "dock_apps": [
+    "com.mediatek.wwtv.tvcenter",
+    "com.google.android.youtube.tv",
+    "com.movistarplus.androidtv",
+    "com.amazon.amazonvideo.livingroom",
+    "com.rtve.androidtv",
+    "com.plexapp.android"
+  ],
+  "background_color": "#070A12",
+  "wallpaper": true,
+  "wallpaper_dim": 15,
+  "cinematic_home": true,
+  "cinematic_art": 0,
+  "continue_watching": true,
+  "continue_watching_backdrop": {
+    "com.rtve.androidtv": "shelf_rtve_fondo",
+    "com.movistarplus.androidtv": "shelf_movistar_fondo",
+    "com.amazon.amazonvideo.livingroom": "shelf_prime_fondo",
+    "com.google.android.youtube.tv": "shelf_youtube_fondo",
+    "com.plexapp.android": "shelf_plex_fondo"
+  },
+  "continue_watching_logo": {
+    "com.rtve.androidtv": "shelf_logo_rtve",
+    "com.movistarplus.androidtv": "shelf_logo_movistar",
+    "com.amazon.amazonvideo.livingroom": "shelf_logo_prime",
+    "com.google.android.youtube.tv": "shelf_logo_youtube",
+    "com.plexapp.android": "shelf_logo_plex"
+  },
+  "continue_watching_static": {
+    "com.rtve.androidtv": "shelf_rtve",
+    "com.movistarplus.androidtv": "shelf_movistar",
+    "com.amazon.amazonvideo.livingroom": "shelf_prime",
+    "com.google.android.youtube.tv": "shelf_youtube",
+    "com.plexapp.android": "shelf_plex"
+  },
+  "continue_watching_channels": {
+    "com.google.android.youtube.tv": [
+      "Suscripciones"
+    ]
+  },
+  "dock_glass": true,
+  "dock_blur": true,
+  "dock_opacity": 50,
+  "icon_only_buttons": true,
+  "app_glow": true,
+  "glow_style": "horizon",
+  "focus_overshoot": false,
+  "advanced_effects": false,
+  "columns": 6,
+  "app_banners": [
+    "com.mediatek.wwtv.tvcenter=banner_envivo",
+    "com.android.tv.settings=banner_ajustes"
+  ],
+  "live_tv_package": "com.mediatek.wwtv.tvcenter",
+  "hidden_apps": [
+    "io.github.tvextras.hdmiappletv",
+    "com.mitv.gallery",
+    "com.vestel.tv.eib"
+  ],
+  "app_labels": [
+    "com.mediatek.wwtv.tvcenter=TV en Vivo"
+  ],
+  "sky_intensity": 0,
+  "ambient_glow": false,
+  "launcher_settings_button": true,
+  "cinematic_scrim": 60,
+  "wallpaper_rotation_minutes": 10,
+  "wallpaper_order": "shuffle",
+  "wallpaper_captions": true,
+  "tile_menu": true,
+  "vpn_app": "com.example.vpn",
+  "vpn_pill": true,
+  "night_button": true,
+  "wallpaper_true_color": true,
+  "icon_only_vpn": false,
+  "weather_now": "io.github.sumyabazar1.weather",
+  "weather_now_place": false,
+  "control_center": true,
+  "liquid_glass": true,
+  "tvos_settings": true,
+  "cast_pill": true,
+  "seasonal_skin": "christmas",
+  "festival_until": "2027-01-06"
+}

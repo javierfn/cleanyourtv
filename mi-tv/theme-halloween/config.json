@@ -1,12 +1,11 @@
 {
   "dock_apps": [
     "com.mediatek.wwtv.tvcenter",
-    "io.github.tvextras.hdmiappletv",
     "com.google.android.youtube.tv",
-    "com.plexapp.android",
     "com.movistarplus.androidtv",
     "com.amazon.amazonvideo.livingroom",
-    "com.rtve.androidtv"
+    "com.rtve.androidtv",
+    "com.plexapp.android"
   ],
   "background_color": "#07050B",
   "wallpaper": true,
@@ -26,6 +25,7 @@
   ],
   "live_tv_package": "com.mediatek.wwtv.tvcenter",
   "hidden_apps": [
+    "io.github.tvextras.hdmiappletv",
     "com.mitv.gallery",
     "com.vestel.tv.eib"
   ],

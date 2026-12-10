@@ -1,12 +1,11 @@
 {
   "dock_apps": [
     "com.mediatek.wwtv.tvcenter",
-    "io.github.tvextras.hdmiappletv",
     "com.google.android.youtube.tv",
-    "com.plexapp.android",
     "com.movistarplus.androidtv",
     "com.amazon.amazonvideo.livingroom",
-    "com.rtve.androidtv"
+    "com.rtve.androidtv",
+    "com.plexapp.android"
   ],
   "background_color": "#05070C",
   "wallpaper": true,
@@ -14,9 +13,9 @@
   "cinematic_home": true,
   "cinematic_art": 0,
   "continue_watching": true,
-  "continue_watching_backdrop": {"com.movistarplus.androidtv": "shelf_movistar_fondo", "com.amazon.amazonvideo.livingroom": "shelf_prime_fondo", "com.google.android.youtube.tv": "shelf_youtube_fondo", "com.plexapp.android": "shelf_plex_fondo"},
-  "continue_watching_logo": {"com.movistarplus.androidtv": "shelf_logo_movistar", "com.amazon.amazonvideo.livingroom": "shelf_logo_prime", "com.google.android.youtube.tv": "shelf_logo_youtube", "com.plexapp.android": "shelf_logo_plex"},
-  "continue_watching_static": {"com.movistarplus.androidtv": "shelf_movistar", "com.amazon.amazonvideo.livingroom": "shelf_prime", "com.google.android.youtube.tv": "shelf_youtube", "com.plexapp.android": "shelf_plex"},
+  "continue_watching_backdrop": {"com.rtve.androidtv": "shelf_rtve_fondo", "com.movistarplus.androidtv": "shelf_movistar_fondo", "com.amazon.amazonvideo.livingroom": "shelf_prime_fondo", "com.google.android.youtube.tv": "shelf_youtube_fondo", "com.plexapp.android": "shelf_plex_fondo"},
+  "continue_watching_logo": {"com.rtve.androidtv": "shelf_logo_rtve", "com.movistarplus.androidtv": "shelf_logo_movistar", "com.amazon.amazonvideo.livingroom": "shelf_logo_prime", "com.google.android.youtube.tv": "shelf_logo_youtube", "com.plexapp.android": "shelf_logo_plex"},
+  "continue_watching_static": {"com.rtve.androidtv": "shelf_rtve", "com.movistarplus.androidtv": "shelf_movistar", "com.amazon.amazonvideo.livingroom": "shelf_prime", "com.google.android.youtube.tv": "shelf_youtube", "com.plexapp.android": "shelf_plex"},
   "continue_watching_channels": {"com.google.android.youtube.tv": ["Suscripciones"]},
   "dock_glass": true,
   "dock_blur": true,
@@ -33,6 +32,7 @@
   ],
   "live_tv_package": "com.mediatek.wwtv.tvcenter",
   "hidden_apps": [
+    "io.github.tvextras.hdmiappletv",
     "com.mitv.gallery",
     "com.vestel.tv.eib"
   ],
