@@ -1,88 +1,22 @@
-> **Este es un fork personal de [Clean Your TV](https://github.com/Gathin23/cleanyourtv).** La rama `apple-tv-style`
-> está **basada en Clean Your TV 3.7 · versión de esta rama: 3.7-tv.1**, con un estilo más cercano al Apple TV: iconos propios estilo tvOS, un menú de ajustes único con cristal Liquid Glass, fondos con movimiento, el
-> tiempo bajo el reloj, un botón de modo noche y, si se activa, el foco estilo tvOS, sin que el launcher se conecte a
-> internet. Qué cambia y cómo
-> instalarlo: **[mi-tv/README.md](mi-tv/README.md)**. Las dos opciones del inicio, aparte:
-> [tv-extras](https://github.com/javierfn/cleanyourtv/blob/tv-extras/FORK.md). Lo que sigue es el README original.
+> **Fork personal de [Clean Your TV](https://github.com/Gathin23/cleanyourtv) con estilo Apple TV.** Rama
+> `apple-tv-style`, **versión 3.7-tv.1** (basada en Clean Your TV 3.7). Top shelf con el fondo de cada app, dock
+> desenfocado, el tiempo bajo el reloj, Centro de control con cristal Liquid Glass, Chromecast, modo noche, iconos y
+> ajustes estilo tvOS y temas de temporada. El launcher sigue sin Internet.
+> **Qué tiene y cómo instalarlo: [mi-tv/README.md](mi-tv/README.md)** · [Versiones](https://github.com/javierfn/cleanyourtv/releases)
 >
-> Numeración: la versión oficial es la de Clean Your TV; detrás, `-tv.N` cuenta las entregas de esta rama sobre ella (3.3.1 = 3.3-tv.1, 3.4 = 3.3-tv.2, 3.4.1 = 3.3-tv.3, fondos de España y Portugal = 3.3-tv.4, iconos tvOS = 3.3-tv.5, fondos al azar = 3.3-tv.6, fondos desde el espacio = 3.3-tv.7, el tiempo con lluvia y nieve = 3.3-tv.8, Chromecast en el Centro de control = 3.3-tv.9, Ajustes del lanzador estilo tvOS = 3.3-tv.10, paso a Clean Your TV 3.4 = 3.4-tv.1, paso a Clean Your TV 3.5 = 3.5-tv.1, dock con el fondo desenfocado = 3.5-tv.2, top shelf como el de Apple TV = 3.5-tv.3, paso a Clean Your TV 3.7 con tema de Navidad = 3.7-tv.1; los archivos `novedades-*` antiguos conservan su nombre). Con cada versión oficial nueva vuelve a empezar (3.7 → 3.7-tv.1).
->
-> *A personal fork of Clean Your TV in an Apple TV style; see [mi-tv/README.md](mi-tv/README.md) (in Spanish).
-> The original README follows. Versioning: Clean Your TV's release, then `-tv.N` counts this branch's drops on top of it.*
+> *A personal fork of Clean Your TV with an Apple TV look, version 3.7-tv.1 on Clean Your TV 3.7. What it adds and
+> how to install it: [mi-tv/README.md](mi-tv/README.md) (English summary at its end). Clean Your TV's own README
+> follows the screenshots.*
 
-*Capturas de la versión 3.5-tv.1 en un Panasonic Google TV (17 nov 2026; el menú de una app y la fila de abajo, salvo el menú de ajustes, de versiones anteriores) · Screenshots of version 3.5-tv.1 (Clean Your TV 3.5 + this branch's 1st drop on it; the app menu and the bottom row, except the settings menu, from earlier versions).*
-
-| Inicio / Home | Centro de control / Control Center | Menú de una app / App menu |
+| Inicio / Home | Centro de control / Control Center | Navidad / Christmas |
 |---|---|---|
-| ![Inicio: reloj, el tiempo, foto de Ronda con su nombre y el dock con TV en Vivo enfocado](docs/fork/inicio.jpg) | ![Centro de control abierto sobre Ronda: Apagar, Red, Modo noche, Entradas, Chromecast, VPN y Ajustes, cada botón su propio cristal sobre el fondo](docs/fork/centro-control.jpg) | ![Menú de Plex: Sustituir por otra app, Mover, Información de la aplicación y Desinstalar, en cristal sobre los iconos desenfocados](docs/fork/menu-app.jpg) |
-| **Foco tvOS en la cuadrícula / tvOS focus in the grid** | **Modo noche / Night mode** | **Menú de ajustes / Settings menu** |
-| ![Atresplayer enfocado: crece un 25 % desde su centro, sin marco, y su nombre aparece debajo](docs/fork/foco-cuadricula.jpg) | ![Modo noche activado: fondo nocturno de auroras y la pantalla atenuada, con el Centro de control abierto](docs/fork/modo-noche.jpg) | ![Menú de ajustes: Ajustes del televisor, Ajustes del lanzador, Tarjetas de módulos, Editar el dock y Reordenar apps, en cristal](docs/fork/menu-ajustes.jpg) |
+| ![Inicio de noche: la Sagrada Família, el reloj con el tiempo debajo y el dock con TV en Vivo enfocada](docs/fork/inicio.jpg) | ![Centro de control: Apagar, Red, Modo noche, Entradas, Chromecast, VPN y Ajustes, cada botón su propio cristal](docs/fork/centro-control.jpg) | ![Tema de Navidad: calle nevada con luces y ¡Feliz Navidad! encima del reloj](docs/fork/navidad-inicio.jpg) |
+| **Top shelf: RTVE Play** | **Top shelf: YouTube** | **Top shelf: Movistar Plus+** |
+| ![RTVE Play enfocado: su logo y cuatro tarjetas de Contenido destacado sobre su fondo naranja oscuro](docs/fork/top-shelf-rtve.jpg) | ![YouTube enfocado: su fondo de formas de colores con el logo grande](docs/fork/top-shelf-youtube.jpg) | ![Movistar Plus+ enfocado: fondo con cintas azul y violeta y su logo](docs/fork/top-shelf-movistar.jpg) |
+| **Ajustes del lanzador / Launcher settings** | **Top shelf: Plex** | **Navidad: nieve / Christmas snow** |
+| ![Ajustes del lanzador al estilo tvOS: el inicio desenfocado detrás y las opciones a la derecha](docs/fork/ajustes-tvos.jpg) | ![Plex enfocado: fondo negro con chevrones dorados y su logo grande](docs/fork/top-shelf-plex.jpg) | ![Copos de nieve cayendo sobre el inicio la primera vez que se abre en el día](docs/fork/navidad-nieve.jpg) |
 
-*Tema de Navidad (3.7-tv.1, `mi-tv/theme-navidad`, hasta el 6 de enero): fondos de Navidad y Año Nuevo, «¡Feliz Navidad!», nieve al abrir Inicio y, en el Centro de control, un abeto con luces en Red, una campana en Entradas y una estrella en Ajustes · Christmas theme until 6 January: Christmas and New Year wallpapers, a greeting, snow on the first Home of the day, and a fir tree, a bell and a star in the Control Center*
-
-| Inicio / Home | Nieve / Snow | Centro de control / Control Center |
-|---|---|---|
-| ![Inicio con una calle nevada de Helsinki iluminada por Navidad y el saludo ¡Feliz Navidad! encima del reloj](docs/fork/navidad-inicio.jpg) | ![Copos de nieve cayendo sobre el inicio la primera vez que se abre en el día](docs/fork/navidad-nieve.jpg) | ![Centro de control con un abeto con luces en Red, una campana en Entradas y una estrella dorada en Ajustes](docs/fork/navidad-centro.jpg) |
-
-*Top shelf como el de Apple TV (`continue_watching`, 3.5-tv.3; fila y vista grande de ProfetGit, complemento de pósters de burnhamrobertp): al enfocar una app del dock, su fondo propio y, si tiene, sus sugerencias; si no, su logo · Apple TV-style top shelf: each dock app's own background, with its suggestions when it has some, its logo when not*
-
-| YouTube (sin Suscripciones) | Plex | Movistar Plus+ |
-|---|---|---|
-| ![YouTube enfocado: fondo de collage de colores con su logo en el centro](docs/fork/top-shelf-youtube.jpg) | ![Plex enfocado: fondo negro con chevrones dorados y su logo](docs/fork/top-shelf-plex.jpg) | ![Movistar Plus+ enfocado: fondo negro con cintas azul y violeta y su logo](docs/fork/top-shelf-movistar.jpg) |
-
-![RTVE Play enfocado (3.7-tv.1): su logo y las cuatro tarjetas de Contenido destacado sobre un fondo oscuro con brillos naranjas](docs/fork/top-shelf-rtve.jpg)
-
-*Dock con el fondo desenfocado (`dock_blur`, 3.5-tv.2; idea y código de devSviat, PR #3688 de Clean Your TV) · Dock with the wallpaper blurred behind it (idea and code by devSviat)*
-
-| Desactivado / Off | Activado / On |
-|---|---|
-| ![Dock sobre el Teide sin desenfoque: el paisaje se ve nítido a través de la banda](docs/fork/dock-blur-off.jpg) | ![Dock sobre el Teide con dock_blur: la banda muestra el fondo desenfocado, como el Apple TV](docs/fork/dock-blur-on.jpg) |
-
-*Iconos estilo tvOS (3.3-tv.5) · tvOS-style icons*
-
-| TV en Vivo / Live TV | Ajustes / Settings | El tiempo / Weather | Ajustes del Centro de control |
-|---|---|---|---|
-| ![TV en Vivo: televisor de cristal con canto de aluminio, pantalla iluminada y luz roja de directo](docs/fork/icono-envivo.jpg) | ![Ajustes: engranaje de metal pulido con otro de cristal detrás, sobre grafito](docs/fork/icono-ajustes.jpg) | ![El tiempo: sol con corona y nubes de cristal sobre cielo azul](docs/fork/icono-tiempo.jpg) | ![Centro de control con el botón redondo de Ajustes enfocado y su engranaje fino](docs/fork/icono-boton-ajustes.jpg) |
-
-*Detalles · Details*
-
-| El tiempo bajo el reloj / Weather under the clock | Curvas concéntricas / Concentric corners |
-|---|---|
-| ![Saludo, hora, fecha y la línea del tiempo: icono, temperatura, cielo y humedad](docs/fork/reloj-tiempo.jpg) | ![Ampliación del extremo izquierdo del dock: la banda se ensancha con TV en Vivo y su curva sigue la esquina del icono](docs/fork/dock-curva.jpg) |
-
-| Fondos de España y Portugal: de día / Spain and Portugal wallpapers: day | De noche / Night |
-|---|---|
-| ![Inicio con la Alhambra y Sierra Nevada de fondo](docs/fork/fondos-dia.jpg) | ![Inicio con el Puente 25 de Abril de Lisboa iluminado de noche](docs/fork/fondos-noche.jpg) |
-
-*Fondos desde el espacio, de noche (3.3-tv.7): fotos de la NASA desde la Estación Espacial · Night wallpapers from space: NASA photos from the space station*
-
-| | | |
-|---|---|---|
-| ![Inicio de noche con una aurora boreal roja y verde sobre la Tierra](docs/fork/espacio-1.jpg) | ![Inicio de noche con Moscú iluminado, una aurora y la Luna](docs/fork/espacio-2.jpg) | ![Inicio de noche con la luminiscencia del aire bajo la Vía Láctea](docs/fork/espacio-3.jpg) |
-
-*El tiempo bajo el reloj (3.3-tv.8): los símbolos de `header_weather` y la probabilidad de lluvia o nieve · Weather under the clock: `header_weather`'s symbols and the chance of rain or snow*
-
-![Seis líneas del tiempo: despejado de noche, parcialmente nublado, niebla, llovizna con lluvia 40 %, lluvia 80 % y nieve 70 %, cada una con su humedad](docs/fork/tiempo-lineas.jpg)
-
-*Chromecast en el Centro de control (3.3-tv.9): la píldora enfocada y su tarjeta · Chromecast in the Control Center: the focused tile and its card*
-
-| | |
-|---|---|
-| ![Centro de control con la píldora Chromecast enfocada: Listo y el nombre de la TV](docs/fork/chromecast-centro.jpg) | ![Tarjeta de Chromecast: nombre de la TV, En el móvil, pulsa Enviar y elige esta tele, y Ajustes de Chromecast](docs/fork/chromecast-tarjeta.jpg) |
-
-*Ajustes del lanzador estilo tvOS (3.3-tv.10): el inicio desenfocado detrás, el icono con la explicación de la opción enfocada y las listas con ✓ · tvOS-style launcher settings: Home blurred behind, the icon with the focused option's line, and value lists with a tick*
-
-| | |
-|---|---|
-| ![Ajustes del lanzador estilo tvOS con Aplicaciones por fila enfocada: 6](docs/fork/ajustes-tvos.jpg) | ![Lista de Aplicaciones por fila: 4, 5, 6 con ✓ y 7](docs/fork/ajustes-tvos-lista.jpg) |
-
-![Ajustes del lanzador con Elegir inicio predeterminado enfocada y su explicación larga bajo el icono](docs/fork/ajustes-tvos-texto-largo.jpg)
-
-| Dock: extremo izquierdo enfocado / left end focused |
-|---|
-| ![Dock con TV en Vivo enfocada: solo el borde izquierdo de la banda se ensancha](docs/fork/dock-izquierda.jpg) |
-| **Dock: extremo derecho enfocado / right end focused** |
-| ![Dock con Prime Video enfocado: solo el borde derecho de la banda se ensancha](docs/fork/dock-derecha.jpg) |
+---
 
 <p align="center">
   <a href="https://cleanyour.tv"><img src="https://raw.githubusercontent.com/Gathin23/cleanyourtv/main/docs/banner.png" alt="CleanYourTV. Your TV, minus the ads. Strip the bloatware from any Android TV or Google TV over Wi-Fi and replace the ad-filled home screen with a clean launcher that looks like an Apple TV. No root, no cable, nothing uninstalled, and a one-line restore." width="800"></a>

@@ -62,6 +62,12 @@ fondos la primera vez (`fotos.sh`, de Wikimedia Commons) y aplica el tema. Neces
   cuyas luces siguen a la conexión, una campana y una estrella (`seasonal_skin: christmas`).
 - **Halloween** (`theme-halloween`): el disfraz y los fondos de Halloween de Clean Your TV.
 
+## Más capturas
+
+| Navidad: Centro de control | Icono: TV en Vivo | Icono: Ajustes | Icono: El tiempo |
+|---|---|---|---|
+| ![Centro de control con un abeto con luces en Red, una campana en Entradas y una estrella en Ajustes](../docs/fork/navidad-centro.jpg) | ![Icono de TV en Vivo: televisor de cristal con luz roja de directo](../docs/fork/icono-envivo.jpg) | ![Icono de Ajustes: engranaje de metal pulido sobre grafito](../docs/fork/icono-ajustes.jpg) | ![Icono del tiempo: sol y nubes de cristal sobre cielo azul](../docs/fork/icono-tiempo.jpg) |
+
 ## Carpeta mi-tv
 
 | Ruta | Qué es |
